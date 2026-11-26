@@ -8,6 +8,9 @@ import 'package:injectable/injectable.dart';
 class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: HomeRoute.page, initial: true),
+    AutoRoute(page: ClockRoute.page, initial: true),
+    AutoRoute(page: PresetEditorRoute.page),
+    AutoRoute(page: HistoryRoute.page),
+    AutoRoute(page: SettingsRoute.page),
   ];
 }

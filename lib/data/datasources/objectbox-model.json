@@ -1,0 +1,153 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:8101848182004754431",
+      "lastPropertyId": "12:5258718886872197382",
+      "name": "ExamPresetEntity",
+      "properties": [
+        {
+          "id": "1:9084125646112467793",
+          "name": "obxId",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1758445934373789513",
+          "name": "presetId",
+          "indexId": "1:30497129246144071",
+          "type": 9,
+          "flags": 2080
+        },
+        {
+          "id": "3:7143736209650898232",
+          "name": "name",
+          "type": 9
+        },
+        {
+          "id": "4:3391208672804511031",
+          "name": "startHour",
+          "type": 6
+        },
+        {
+          "id": "5:4020474064663377033",
+          "name": "startMinute",
+          "type": 6
+        },
+        {
+          "id": "6:5763232950435030400",
+          "name": "endHour",
+          "type": 6
+        },
+        {
+          "id": "7:4122500530254291557",
+          "name": "endMinute",
+          "type": 6
+        },
+        {
+          "id": "8:4175500379551267889",
+          "name": "remindersJson",
+          "type": 9
+        },
+        {
+          "id": "9:361150948754426925",
+          "name": "isDeleted",
+          "type": 1
+        },
+        {
+          "id": "10:5717321953981122676",
+          "name": "deletedAt",
+          "type": 10
+        },
+        {
+          "id": "11:6049418404543776582",
+          "name": "createdAt",
+          "type": 10
+        },
+        {
+          "id": "12:5258718886872197382",
+          "name": "updatedAt",
+          "type": 10
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:1878258138361713528",
+      "lastPropertyId": "11:2010699122993182453",
+      "name": "ExamSessionEntity",
+      "properties": [
+        {
+          "id": "1:8023629258438502537",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:7181180681235660945",
+          "name": "presetId",
+          "type": 9
+        },
+        {
+          "id": "3:4774936599796280499",
+          "name": "presetName",
+          "type": 9
+        },
+        {
+          "id": "4:5005251956011395956",
+          "name": "plannedStartHour",
+          "type": 6
+        },
+        {
+          "id": "5:831851005040064413",
+          "name": "plannedStartMinute",
+          "type": 6
+        },
+        {
+          "id": "6:7444012802487011065",
+          "name": "plannedEndHour",
+          "type": 6
+        },
+        {
+          "id": "7:7349889716220340461",
+          "name": "plannedEndMinute",
+          "type": 6
+        },
+        {
+          "id": "8:8870851469731509052",
+          "name": "startedAt",
+          "type": 10
+        },
+        {
+          "id": "9:800093644262746264",
+          "name": "endedAt",
+          "type": 10
+        },
+        {
+          "id": "10:5205630348623359008",
+          "name": "actualElapsedSeconds",
+          "type": 6
+        },
+        {
+          "id": "11:2010699122993182453",
+          "name": "status",
+          "type": 9
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "2:1878258138361713528",
+  "lastIndexId": "1:30497129246144071",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

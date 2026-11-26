@@ -10,6 +10,16 @@ final class ValidationFailure extends Failure {
   const new(super.message);
 }
 
+/// Represents a local storage persistence or query failure.
+final class StorageFailure extends Failure {
+  const new(super.message);
+}
+
+/// Represents a platform or device-control failure (DND, wakelock, audio).
+final class PlatformFailure extends Failure {
+  const new(super.message);
+}
+
 /// Represents an unexpected or uncategorized failure.
 final class UnknownFailure extends Failure {
   const new(super.message);

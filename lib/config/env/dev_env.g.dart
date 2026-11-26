@@ -10,9 +10,9 @@ part of 'dev_env.dart';
 // ignore_for_file: type=lint
 // generated_from: .env.dev
 final class _DevEnv {
-  static const String loggerServerUrl = 'https://logs.example.com';
+  static const String loggerServerUrl = 'https://hs-logger.femrek.dev/';
 
   static const String loggerChannel = 'exam-clock-dev';
 
-  static const bool enableRemoteLogging = false;
+  static const bool enableRemoteLogging = true;
 }
