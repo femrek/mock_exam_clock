@@ -1,0 +1,13 @@
+{
+  "app": {
+    "title": "Exam Clock"
+  },
+  "home": {
+    "title": "Exam Clock",
+    "placeholder": "Ready to build your exam clock."
+  },
+  "errors": {
+    "unknown": "An unexpected error occurred.",
+    "validation": "Invalid input."
+  }
+}
