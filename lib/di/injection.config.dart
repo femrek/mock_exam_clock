@@ -23,11 +23,12 @@ import 'package:exam_clock/data/repositories/device_control_repository_impl.dart
     as _i256;
 import 'package:exam_clock/data/repositories/exam_preset_repository_impl.dart'
     as _i584;
+import 'package:exam_clock/data/repositories/logging_repository_impl.dart'
+    as _i803;
 import 'package:exam_clock/data/repositories/session_history_repository_impl.dart'
     as _i222;
 import 'package:exam_clock/data/repositories/settings_repository_impl.dart'
     as _i644;
-import 'package:exam_clock/di/modules/logger_module.dart' as _i266;
 import 'package:exam_clock/di/modules/storage_module.dart' as _i156;
 import 'package:exam_clock/domain/repositories/active_session_repository.dart'
     as _i975;
@@ -35,6 +36,8 @@ import 'package:exam_clock/domain/repositories/device_control_repository.dart'
     as _i883;
 import 'package:exam_clock/domain/repositories/exam_preset_repository.dart'
     as _i141;
+import 'package:exam_clock/domain/repositories/logging_repository.dart'
+    as _i110;
 import 'package:exam_clock/domain/repositories/session_history_repository.dart'
     as _i732;
 import 'package:exam_clock/domain/repositories/settings_repository.dart'
@@ -87,7 +90,6 @@ import 'package:exam_clock/ui/features/presets/viewmodel/preset_editor_cubit.dar
     as _i1052;
 import 'package:exam_clock/ui/features/presets/viewmodel/presets_cubit.dart'
     as _i965;
-import 'package:flutter_remote_logging/flutter_remote_logging.dart' as _i291;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
@@ -104,7 +106,6 @@ extension GetItInjectableX on _i174.GetIt {
   }) async {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final storageModule = _$StorageModule();
-    final loggerModule = _$LoggerModule();
     await gh.singletonAsync<_i460.SharedPreferences>(
       () => storageModule.sharedPreferences,
       preResolve: true,
@@ -167,13 +168,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i458.LoggerNetworkInvoker>(
       () => _i458.LoggerNetworkInvoker(gh<_i937.AppEnv>()),
     );
-    await gh.singletonAsync<_i291.RemoteLogging>(
-      () => loggerModule.initRemoteLogging(
-        gh<_i458.LoggerNetworkInvoker>(),
-        gh<_i937.AppEnv>(),
-      ),
-      preResolve: true,
-    );
     gh.factory<_i415.GetDndStatusUseCase>(
       () => _i415.GetDndStatusUseCase(gh<_i883.DeviceControlRepository>()),
     );
@@ -228,11 +222,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i883.DeviceControlRepository>(),
       ),
     );
-    gh.factory<_i796.UpdateSettingsUseCase>(
-      () => _i796.UpdateSettingsUseCase(
+    await gh.singletonAsync<_i110.LoggingRepository>(
+      () => _i803.LoggingRepositoryImpl.create(
+        gh<_i458.LoggerNetworkInvoker>(),
+        gh<_i937.AppEnv>(),
         gh<_i183.SettingsRepository>(),
-        gh<_i883.DeviceControlRepository>(),
       ),
+      preResolve: true,
     );
     gh.factory<_i447.ClockCubit>(
       () => _i447.ClockCubit(
@@ -248,15 +244,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i996.RecordExamSessionUseCase>(),
       ),
     );
-    gh.lazySingleton<_i114.SettingsCubit>(
-      () => _i114.SettingsCubit(
-        gh<_i140.GetSettingsUseCase>(),
-        gh<_i796.UpdateSettingsUseCase>(),
-        gh<_i415.GetDndStatusUseCase>(),
-        gh<_i380.RequestDndPermissionUseCase>(),
-        gh<_i506.TriggerExamAlertUseCase>(),
-      ),
-    );
     gh.factory<_i1052.PresetEditorCubit>(
       () => _i1052.PresetEditorCubit(
         gh<_i1030.SaveExamPresetUseCase>(),
@@ -269,10 +256,24 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i823.DeleteExamPresetUseCase>(),
       ),
     );
+    gh.factory<_i796.UpdateSettingsUseCase>(
+      () => _i796.UpdateSettingsUseCase(
+        gh<_i183.SettingsRepository>(),
+        gh<_i883.DeviceControlRepository>(),
+        gh<_i110.LoggingRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i114.SettingsCubit>(
+      () => _i114.SettingsCubit(
+        gh<_i140.GetSettingsUseCase>(),
+        gh<_i796.UpdateSettingsUseCase>(),
+        gh<_i415.GetDndStatusUseCase>(),
+        gh<_i380.RequestDndPermissionUseCase>(),
+        gh<_i506.TriggerExamAlertUseCase>(),
+      ),
+    );
     return this;
   }
 }
 
 class _$StorageModule extends _i156.StorageModule {}
-
-class _$LoggerModule extends _i266.LoggerModule {}

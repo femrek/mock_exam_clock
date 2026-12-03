@@ -106,7 +106,10 @@
     "dndSubtitle": "Automatically silence notifications while an exam session is running.",
     "dndPermissionTitle": "Do Not Disturb Access Required",
     "dndPermissionMessage": "To automatically enable Do Not Disturb during exam sessions, please allow Exam Clock in Android's Do Not Disturb settings.",
-    "dndOpenSettings": "Open Settings"
+    "dndOpenSettings": "Open Settings",
+    "privacySection": "Privacy & Diagnostics",
+    "shareDiagnosticsTitle": "Share Diagnostic Logs",
+    "shareDiagnosticsSubtitle": "Allow sending diagnostic and error logs to help improve the app."
   },
   "errors": {
     "unknown": "An unexpected error occurred.",

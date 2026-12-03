@@ -7,6 +7,7 @@ import 'package:exam_clock/ui/features/settings/view/settings_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
 
 class _MockSettingsCubit extends MockCubit<SettingsState>
     implements SettingsCubit;
@@ -55,5 +56,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Do Not Disturb During Session'), findsOneWidget);
+  });
+
+  testWidgets('renders and toggles Share Diagnostic Logs setting', (
+    tester,
+  ) async {
+    when(() => cubit.setAllowRemoteLogging(enabled: true))
+        .thenAnswer((_) async {});
+
+    await tester.pumpWidget(
+      buildSubject(const SettingsState(isLoading: false)),
+    );
+
+    await tester.drag(find.byType(ListView), const Offset(0, -400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Share Diagnostic Logs'), findsOneWidget);
+    await tester.tap(find.text('Share Diagnostic Logs'));
+    await tester.pumpAndSettle();
+
+    verify(() => cubit.setAllowRemoteLogging(enabled: true)).called(1);
   });
 }

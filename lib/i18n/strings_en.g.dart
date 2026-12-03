@@ -397,6 +397,15 @@ class Translations$settings$en {
 
 	/// en: 'Open Settings'
 	String get dndOpenSettings => 'Open Settings';
+
+	/// en: 'Privacy & Diagnostics'
+	String get privacySection => 'Privacy & Diagnostics';
+
+	/// en: 'Share Diagnostic Logs'
+	String get shareDiagnosticsTitle => 'Share Diagnostic Logs';
+
+	/// en: 'Allow sending diagnostic and error logs to help improve the app.'
+	String get shareDiagnosticsSubtitle => 'Allow sending diagnostic and error logs to help improve the app.';
 }
 
 // Path: errors
@@ -523,6 +532,9 @@ extension on Translations {
 			'settings.dndPermissionTitle' => 'Do Not Disturb Access Required',
 			'settings.dndPermissionMessage' => 'To automatically enable Do Not Disturb during exam sessions, please allow Exam Clock in Android\'s Do Not Disturb settings.',
 			'settings.dndOpenSettings' => 'Open Settings',
+			'settings.privacySection' => 'Privacy & Diagnostics',
+			'settings.shareDiagnosticsTitle' => 'Share Diagnostic Logs',
+			'settings.shareDiagnosticsSubtitle' => 'Allow sending diagnostic and error logs to help improve the app.',
 			'errors.unknown' => 'An unexpected error occurred.',
 			'errors.validation' => 'Invalid input.',
 			'errors.storage' => 'Could not access local storage.',

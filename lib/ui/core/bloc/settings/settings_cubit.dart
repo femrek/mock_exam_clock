@@ -91,6 +91,11 @@ class SettingsCubit extends Cubit<SettingsState>
     await _persist(state.settings.copyWith(keepScreenOn: enabled));
   }
 
+  /// Toggles remote diagnostic log sharing.
+  Future<void> setAllowRemoteLogging({required bool enabled}) async {
+    await _persist(state.settings.copyWith(allowRemoteLogging: enabled));
+  }
+
   /// Toggles Do Not Disturb during exam sessions (Android only).
   ///
   /// When enabling without system permission, triggers the permission prompt

@@ -11,6 +11,7 @@ class AppSettingsEntity {
     required this.languagePreference,
     required this.keepScreenOn,
     required this.doNotDisturbDuringSession,
+    this.allowRemoteLogging = false,
   });
 
   factory fromJson(Map<String, dynamic> json) =>
@@ -21,6 +22,8 @@ class AppSettingsEntity {
   final String languagePreference;
   final bool keepScreenOn;
   final bool doNotDisturbDuringSession;
+  @JsonKey(defaultValue: false)
+  final bool allowRemoteLogging;
 
   Map<String, dynamic> toJson() => _$AppSettingsEntityToJson(this);
 }

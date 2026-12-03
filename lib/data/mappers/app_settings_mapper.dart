@@ -24,6 +24,7 @@ abstract final class AppSettingsMapper {
       languagePreference: langPref,
       keepScreenOn: entity.keepScreenOn,
       doNotDisturbDuringSession: entity.doNotDisturbDuringSession,
+      allowRemoteLogging: entity.allowRemoteLogging,
     );
   }
 
@@ -35,6 +36,7 @@ abstract final class AppSettingsMapper {
       languagePreference: settings.languagePreference.name,
       keepScreenOn: settings.keepScreenOn,
       doNotDisturbDuringSession: settings.doNotDisturbDuringSession,
+      allowRemoteLogging: settings.allowRemoteLogging,
     );
   }
 }

@@ -14,6 +14,7 @@ void main() {
     initial.fold((_) => fail('Expected default settings'), (settings) {
       expect(settings.doNotDisturbDuringSession, isFalse);
       expect(settings.keepScreenOn, isTrue);
+      expect(settings.allowRemoteLogging, isFalse);
       expect(settings.alertFeedbackMode, AlertFeedbackMode.both);
     });
 
@@ -23,6 +24,7 @@ void main() {
       languagePreference: AppLanguagePreference.tr,
       keepScreenOn: false,
       doNotDisturbDuringSession: true,
+      allowRemoteLogging: true,
     );
     await repository.saveSettings(updated);
 
@@ -30,6 +32,23 @@ void main() {
     reloaded.fold(
       (_) => fail('Expected persisted settings'),
       (settings) => expect(settings, updated),
+    );
+  });
+
+  test('defaults allowRemoteLogging to false for legacy stored JSON', () async {
+    SharedPreferences.setMockInitialValues({
+      'app_settings_v1':
+          '{"alertFeedbackMode":"both","themePreference":"system",'
+          '"languagePreference":"system","keepScreenOn":true,'
+          '"doNotDisturbDuringSession":false}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final repository = SettingsRepositoryImpl(prefs);
+
+    final loaded = await repository.getSettings();
+    loaded.fold(
+      (_) => fail('Expected legacy settings to decode'),
+      (settings) => expect(settings.allowRemoteLogging, isFalse),
     );
   });
 }

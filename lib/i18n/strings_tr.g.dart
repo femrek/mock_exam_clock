@@ -204,6 +204,9 @@ class _Translations$settings$tr implements Translations$settings$en {
 	@override String get dndPermissionTitle => 'Rahatsız Etme İzni Gerekli';
 	@override String get dndPermissionMessage => 'Sınav oturumları sırasında Rahatsız Etme modunu otomatik açabilmek için Android ayarlarından Sınav Saati uygulamasına izin verin.';
 	@override String get dndOpenSettings => 'Ayarları Aç';
+	@override String get privacySection => 'Gizlilik ve Tanılama';
+	@override String get shareDiagnosticsTitle => 'Tanılama Kayıtlarını Paylaş';
+	@override String get shareDiagnosticsSubtitle => 'Uygulamayı geliştirmeye yardımcı olmak için tanılama ve hata kayıtlarının gönderilmesine izin verin.';
 }
 
 // Path: errors
@@ -322,6 +325,9 @@ extension on TranslationsTr {
 			'settings.dndPermissionTitle' => 'Rahatsız Etme İzni Gerekli',
 			'settings.dndPermissionMessage' => 'Sınav oturumları sırasında Rahatsız Etme modunu otomatik açabilmek için Android ayarlarından Sınav Saati uygulamasına izin verin.',
 			'settings.dndOpenSettings' => 'Ayarları Aç',
+			'settings.privacySection' => 'Gizlilik ve Tanılama',
+			'settings.shareDiagnosticsTitle' => 'Tanılama Kayıtlarını Paylaş',
+			'settings.shareDiagnosticsSubtitle' => 'Uygulamayı geliştirmeye yardımcı olmak için tanılama ve hata kayıtlarının gönderilmesine izin verin.',
 			'errors.unknown' => 'Beklenmeyen bir hata oluştu.',
 			'errors.validation' => 'Geçersiz giriş.',
 			'errors.storage' => 'Yerel depolamaya erişilemedi.',

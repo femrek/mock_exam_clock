@@ -13,6 +13,7 @@ AppSettingsEntity _$AppSettingsEntityFromJson(Map<String, dynamic> json) =>
       languagePreference: json['languagePreference'] as String,
       keepScreenOn: json['keepScreenOn'] as bool,
       doNotDisturbDuringSession: json['doNotDisturbDuringSession'] as bool,
+      allowRemoteLogging: json['allowRemoteLogging'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$AppSettingsEntityToJson(AppSettingsEntity instance) =>
@@ -22,4 +23,5 @@ Map<String, dynamic> _$AppSettingsEntityToJson(AppSettingsEntity instance) =>
       'languagePreference': instance.languagePreference,
       'keepScreenOn': instance.keepScreenOn,
       'doNotDisturbDuringSession': instance.doNotDisturbDuringSession,
+      'allowRemoteLogging': instance.allowRemoteLogging,
     };

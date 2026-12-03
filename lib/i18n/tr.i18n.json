@@ -106,7 +106,10 @@
     "dndSubtitle": "Sınav oturumu aktifken bildirimleri otomatik olarak sessize alır.",
     "dndPermissionTitle": "Rahatsız Etme İzni Gerekli",
     "dndPermissionMessage": "Sınav oturumları sırasında Rahatsız Etme modunu otomatik açabilmek için Android ayarlarından Sınav Saati uygulamasına izin verin.",
-    "dndOpenSettings": "Ayarları Aç"
+    "dndOpenSettings": "Ayarları Aç",
+    "privacySection": "Gizlilik ve Tanılama",
+    "shareDiagnosticsTitle": "Tanılama Kayıtlarını Paylaş",
+    "shareDiagnosticsSubtitle": "Uygulamayı geliştirmeye yardımcı olmak için tanılama ve hata kayıtlarının gönderilmesine izin verin."
   },
   "errors": {
     "unknown": "Beklenmeyen bir hata oluştu.",

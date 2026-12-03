@@ -2,5 +2,4 @@
 abstract class AppEnv {
   String get loggerServerUrl;
   String get loggerChannel;
-  bool get enableRemoteLogging;
 }

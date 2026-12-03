@@ -192,6 +192,20 @@ class _SettingsViewState extends State<SettingsView> {
                     ),
                   ),
                 ],
+                const Divider(height: AppSpacing.xl),
+                _SectionHeader(title: translations.settings.privacySection),
+                const SizedBox(height: AppSpacing.xs),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(translations.settings.shareDiagnosticsTitle),
+                  subtitle: Text(
+                    translations.settings.shareDiagnosticsSubtitle,
+                  ),
+                  value: settings.allowRemoteLogging,
+                  onChanged: (enabled) => unawaited(
+                    cubit.setAllowRemoteLogging(enabled: enabled),
+                  ),
+                ),
               ],
             );
           },

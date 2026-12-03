@@ -15,8 +15,4 @@ final class DevEnv implements AppEnv {
   @override
   @EnviedField(varName: 'LOGGER_CHANNEL')
   final String loggerChannel = _DevEnv.loggerChannel;
-
-  @override
-  @EnviedField(varName: 'ENABLE_REMOTE_LOGGING')
-  final bool enableRemoteLogging = _DevEnv.enableRemoteLogging;
 }

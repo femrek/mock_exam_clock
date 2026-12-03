@@ -15,8 +15,4 @@ final class ProdEnv implements AppEnv {
   @override
   @EnviedField(varName: 'LOGGER_CHANNEL')
   final String loggerChannel = _ProdEnv.loggerChannel;
-
-  @override
-  @EnviedField(varName: 'ENABLE_REMOTE_LOGGING')
-  final bool enableRemoteLogging = _ProdEnv.enableRemoteLogging;
 }

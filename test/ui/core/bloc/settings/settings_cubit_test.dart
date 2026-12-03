@@ -92,4 +92,26 @@ void main() {
           .called(1);
     },
   );
+
+  blocTest<SettingsCubit, SettingsState>(
+    'updates allowRemoteLogging preference and persists it',
+    build: () {
+      when(() => updateSettings(any()))
+          .thenAnswer((_) async => const Right(unit));
+      return buildCubit();
+    },
+    seed: () => const SettingsState(isLoading: false),
+    act: (cubit) => cubit.setAllowRemoteLogging(enabled: true),
+    expect: () => [
+      const SettingsState(
+        isLoading: false,
+        settings: AppSettings(allowRemoteLogging: true),
+      ),
+    ],
+    verify: (_) {
+      verify(
+        () => updateSettings(const AppSettings(allowRemoteLogging: true)),
+      ).called(1);
+    },
+  );
 }

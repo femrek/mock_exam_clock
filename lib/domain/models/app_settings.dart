@@ -21,5 +21,6 @@ abstract class AppSettings with _$AppSettings {
     AppLanguagePreference languagePreference,
     @Default(true) bool keepScreenOn,
     @Default(false) bool doNotDisturbDuringSession,
+    @Default(false) bool allowRemoteLogging,
   }) = _AppSettings;
 }

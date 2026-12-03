@@ -13,6 +13,4 @@ final class _DevEnv {
   static const String loggerServerUrl = 'https://hs-logger.femrek.dev/';
 
   static const String loggerChannel = 'exam-clock-dev';
-
-  static const bool enableRemoteLogging = true;
 }
