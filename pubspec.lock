@@ -463,10 +463,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_remote_logging
-      sha256: "2b698202386d8e39df135d4e065857984520c00511700b0c071536234f1037a7"
+      sha256: "62bb22b4743cfb8e3e9da8087321eae4fb1e6b557e58ef91c36e7b54b49d5cb1"
       url: "https://pub.dev"
     source: hosted
-    version: "0.0.2"
+    version: "0.1.0"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -950,13 +950,13 @@ packages:
     source: hosted
     version: "1.1.1"
   remote_logging:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
       name: remote_logging
-      sha256: "8848f028bf92fa3b2fe75b9b86aa00f1edb292e0e9560f4e0f76e403d4d0ba48"
+      sha256: "538123722639fde4a331f418c34119f4cb7ee05936ed6c90cbf01e4afdc2e982"
       url: "https://pub.dev"
     source: hosted
-    version: "0.0.5"
+    version: "0.1.0"
   serial_csv:
     dependency: transitive
     description:

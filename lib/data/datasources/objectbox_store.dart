@@ -13,11 +13,17 @@ class ObjectBoxStore {
     : presetBox = Box<ExamPresetEntity>(store),
       sessionBox = Box<ExamSessionEntity>(store);
 
+  /// macOS App Group ID required by ObjectBox when App Sandbox is enabled.
+  /// Must match `com.apple.security.application-groups` in macOS entitlements
+  /// and stay short (<= 19 chars) for macOS POSIX semaphore name limits.
+  static const String _macosApplicationGroup = 'dev.femrek.obx';
+
   /// Opens the persistent ObjectBox store in the app documents directory.
   static Future<ObjectBoxStore> create() async {
     final docsDir = await getApplicationDocumentsDirectory();
     final store = await openStore(
       directory: p.join(docsDir.path, 'exam_clock_obx'),
+      macosApplicationGroup: _macosApplicationGroup,
     );
     return ObjectBoxStore._(store);
   }
