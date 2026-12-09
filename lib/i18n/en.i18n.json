@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Exam Clock"
+    "title": "Mock Exam Clock"
   },
   "common": {
     "cancel": "Cancel",
@@ -16,7 +16,7 @@
     "hoursMinutes": "${hours}h ${minutes}m"
   },
   "clock": {
-    "title": "Exam Clock",
+    "title": "Mock Exam Clock",
     "selectPreset": "Select Exam Preset",
     "noPresetSelected": "Wall Clock Mode",
     "start": "Start",

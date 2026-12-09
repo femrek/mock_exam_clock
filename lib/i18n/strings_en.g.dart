@@ -41,31 +41,31 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
-	late final Translations$app$en app = Translations$app$en._(_root);
-	late final Translations$common$en common = Translations$common$en._(_root);
-	late final Translations$clock$en clock = Translations$clock$en._(_root);
-	late final Translations$presets$en presets = Translations$presets$en._(_root);
-	late final Translations$presetEditor$en presetEditor = Translations$presetEditor$en._(_root);
-	late final Translations$history$en history = Translations$history$en._(_root);
-	late final Translations$settings$en settings = Translations$settings$en._(_root);
-	late final Translations$errors$en errors = Translations$errors$en._(_root);
+	late final Translations$app$en app = Translations$app$en.internal(_root);
+	late final Translations$common$en common = Translations$common$en.internal(_root);
+	late final Translations$clock$en clock = Translations$clock$en.internal(_root);
+	late final Translations$presets$en presets = Translations$presets$en.internal(_root);
+	late final Translations$presetEditor$en presetEditor = Translations$presetEditor$en.internal(_root);
+	late final Translations$history$en history = Translations$history$en.internal(_root);
+	late final Translations$settings$en settings = Translations$settings$en.internal(_root);
+	late final Translations$errors$en errors = Translations$errors$en.internal(_root);
 }
 
 // Path: app
 class Translations$app$en {
-	Translations$app$en._(this._root);
+	Translations$app$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Exam Clock'
-	String get title => 'Exam Clock';
+	/// en: 'Mock Exam Clock'
+	String get title => 'Mock Exam Clock';
 }
 
 // Path: common
 class Translations$common$en {
-	Translations$common$en._(this._root);
+	Translations$common$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -107,14 +107,14 @@ class Translations$common$en {
 
 // Path: clock
 class Translations$clock$en {
-	Translations$clock$en._(this._root);
+	Translations$clock$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
 	// Translations
 
-	/// en: 'Exam Clock'
-	String get title => 'Exam Clock';
+	/// en: 'Mock Exam Clock'
+	String get title => 'Mock Exam Clock';
 
 	/// en: 'Select Exam Preset'
 	String get selectPreset => 'Select Exam Preset';
@@ -170,7 +170,7 @@ class Translations$clock$en {
 
 // Path: presets
 class Translations$presets$en {
-	Translations$presets$en._(this._root);
+	Translations$presets$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -221,7 +221,7 @@ class Translations$presets$en {
 
 // Path: presetEditor
 class Translations$presetEditor$en {
-	Translations$presetEditor$en._(this._root);
+	Translations$presetEditor$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -272,7 +272,7 @@ class Translations$presetEditor$en {
 
 // Path: history
 class Translations$history$en {
-	Translations$history$en._(this._root);
+	Translations$history$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -317,7 +317,7 @@ class Translations$history$en {
 
 // Path: settings
 class Translations$settings$en {
-	Translations$settings$en._(this._root);
+	Translations$settings$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -410,7 +410,7 @@ class Translations$settings$en {
 
 // Path: errors
 class Translations$errors$en {
-	Translations$errors$en._(this._root);
+	Translations$errors$en.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -437,7 +437,7 @@ class Translations$errors$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Exam Clock',
+			'app.title' => 'Mock Exam Clock',
 			'common.cancel' => 'Cancel',
 			'common.save' => 'Save',
 			'common.delete' => 'Delete',
@@ -449,7 +449,7 @@ extension on Translations {
 			'common.hoursShort' => ({required Object hours}) => '${hours}h',
 			'common.minutesShort' => ({required Object minutes}) => '${minutes}m',
 			'common.hoursMinutes' => ({required Object hours, required Object minutes}) => '${hours}h ${minutes}m',
-			'clock.title' => 'Exam Clock',
+			'clock.title' => 'Mock Exam Clock',
 			'clock.selectPreset' => 'Select Exam Preset',
 			'clock.noPresetSelected' => 'Wall Clock Mode',
 			'clock.start' => 'Start',

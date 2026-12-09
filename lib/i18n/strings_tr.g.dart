@@ -11,7 +11,7 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsTr with BaseTranslations<AppLocale, Translations> implements Translations {
+class TranslationsTr extends Translations with BaseTranslations<AppLocale, Translations> {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsTr({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
@@ -21,7 +21,8 @@ class TranslationsTr with BaseTranslations<AppLocale, Translations> implements T
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
-		  ) {
+		  ),
+		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
 		_meta.setFlatMapFunction(_flatMapFunction);
 	}
 
@@ -30,7 +31,7 @@ class TranslationsTr with BaseTranslations<AppLocale, Translations> implements T
 	@override TranslationMetadata<AppLocale, Translations> get $meta => _meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => _meta.getTranslation(key);
+	@override dynamic operator[](String key) => _meta.getTranslation(key) ?? super[key];
 
 	late final TranslationsTr _root = this; // ignore: unused_field
 
@@ -49,18 +50,18 @@ class TranslationsTr with BaseTranslations<AppLocale, Translations> implements T
 }
 
 // Path: app
-class _Translations$app$tr implements Translations$app$en {
-	_Translations$app$tr._(this._root);
+class _Translations$app$tr extends Translations$app$en {
+	_Translations$app$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Sınav Saati';
+	@override String get title => 'Deneme Sınavı Saati';
 }
 
 // Path: common
-class _Translations$common$tr implements Translations$common$en {
-	_Translations$common$tr._(this._root);
+class _Translations$common$tr extends Translations$common$en {
+	_Translations$common$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
@@ -79,13 +80,13 @@ class _Translations$common$tr implements Translations$common$en {
 }
 
 // Path: clock
-class _Translations$clock$tr implements Translations$clock$en {
-	_Translations$clock$tr._(this._root);
+class _Translations$clock$tr extends Translations$clock$en {
+	_Translations$clock$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Sınav Saati';
+	@override String get title => 'Deneme Sınavı Saati';
 	@override String get selectPreset => 'Sınav Ön Ayarı Seç';
 	@override String get noPresetSelected => 'Duvar Saati Modu';
 	@override String get start => 'Başlat';
@@ -106,8 +107,8 @@ class _Translations$clock$tr implements Translations$clock$en {
 }
 
 // Path: presets
-class _Translations$presets$tr implements Translations$presets$en {
-	_Translations$presets$tr._(this._root);
+class _Translations$presets$tr extends Translations$presets$en {
+	_Translations$presets$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
@@ -129,8 +130,8 @@ class _Translations$presets$tr implements Translations$presets$en {
 }
 
 // Path: presetEditor
-class _Translations$presetEditor$tr implements Translations$presetEditor$en {
-	_Translations$presetEditor$tr._(this._root);
+class _Translations$presetEditor$tr extends Translations$presetEditor$en {
+	_Translations$presetEditor$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
@@ -152,8 +153,8 @@ class _Translations$presetEditor$tr implements Translations$presetEditor$en {
 }
 
 // Path: history
-class _Translations$history$tr implements Translations$history$en {
-	_Translations$history$tr._(this._root);
+class _Translations$history$tr extends Translations$history$en {
+	_Translations$history$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
@@ -173,8 +174,8 @@ class _Translations$history$tr implements Translations$history$en {
 }
 
 // Path: settings
-class _Translations$settings$tr implements Translations$settings$en {
-	_Translations$settings$tr._(this._root);
+class _Translations$settings$tr extends Translations$settings$en {
+	_Translations$settings$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
@@ -210,8 +211,8 @@ class _Translations$settings$tr implements Translations$settings$en {
 }
 
 // Path: errors
-class _Translations$errors$tr implements Translations$errors$en {
-	_Translations$errors$tr._(this._root);
+class _Translations$errors$tr extends Translations$errors$en {
+	_Translations$errors$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
@@ -230,7 +231,7 @@ class _Translations$errors$tr implements Translations$errors$en {
 extension on TranslationsTr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Sınav Saati',
+			'app.title' => 'Deneme Sınavı Saati',
 			'common.cancel' => 'İptal',
 			'common.save' => 'Kaydet',
 			'common.delete' => 'Sil',
@@ -242,7 +243,7 @@ extension on TranslationsTr {
 			'common.hoursShort' => ({required Object hours}) => '${hours} sa',
 			'common.minutesShort' => ({required Object minutes}) => '${minutes} dk',
 			'common.hoursMinutes' => ({required Object hours, required Object minutes}) => '${hours} sa ${minutes} dk',
-			'clock.title' => 'Sınav Saati',
+			'clock.title' => 'Deneme Sınavı Saati',
 			'clock.selectPreset' => 'Sınav Ön Ayarı Seç',
 			'clock.noPresetSelected' => 'Duvar Saati Modu',
 			'clock.start' => 'Başlat',

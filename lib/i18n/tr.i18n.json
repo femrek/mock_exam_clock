@@ -1,6 +1,6 @@
 {
   "app": {
-    "title": "Sınav Saati"
+    "title": "Deneme Sınavı Saati"
   },
   "common": {
     "cancel": "İptal",
@@ -16,7 +16,7 @@
     "hoursMinutes": "${hours} sa ${minutes} dk"
   },
   "clock": {
-    "title": "Sınav Saati",
+    "title": "Deneme Sınavı Saati",
     "selectPreset": "Sınav Ön Ayarı Seç",
     "noPresetSelected": "Duvar Saati Modu",
     "start": "Başlat",
