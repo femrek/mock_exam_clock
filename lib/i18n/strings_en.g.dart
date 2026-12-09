@@ -191,8 +191,8 @@ class Translations$presets$en {
 	/// en: 'New Preset'
 	String get createNew => 'New Preset';
 
-	/// en: 'Official'
-	String get officialBadge => 'Official';
+	/// en: 'Predefined'
+	String get officialBadge => 'Predefined';
 
 	/// en: 'Selected Preset'
 	String get selectedPreviewTitle => 'Selected Preset';
@@ -472,7 +472,7 @@ extension on Translations {
 			'presets.customSection' => 'My Presets',
 			'presets.emptyCustom' => 'No custom presets yet.',
 			'presets.createNew' => 'New Preset',
-			'presets.officialBadge' => 'Official',
+			'presets.officialBadge' => 'Predefined',
 			'presets.selectedPreviewTitle' => 'Selected Preset',
 			'presets.remindersCount' => ({required Object count}) => '${count} reminders',
 			'presets.noReminders' => 'No reminders',

@@ -118,7 +118,7 @@ class _Translations$presets$tr extends Translations$presets$en {
 	@override String get customSection => 'Özel Ön Ayarlarım';
 	@override String get emptyCustom => 'Henüz özel ön ayar yok.';
 	@override String get createNew => 'Yeni Ön Ayar';
-	@override String get officialBadge => 'Resmi';
+	@override String get officialBadge => 'Ön Tanımlı';
 	@override String get selectedPreviewTitle => 'Seçili Ön Ayar';
 	@override String remindersCount({required Object count}) => '${count} hatırlatma';
 	@override String get noReminders => 'Hatırlatma yok';
@@ -266,7 +266,7 @@ extension on TranslationsTr {
 			'presets.customSection' => 'Özel Ön Ayarlarım',
 			'presets.emptyCustom' => 'Henüz özel ön ayar yok.',
 			'presets.createNew' => 'Yeni Ön Ayar',
-			'presets.officialBadge' => 'Resmi',
+			'presets.officialBadge' => 'Ön Tanımlı',
 			'presets.selectedPreviewTitle' => 'Seçili Ön Ayar',
 			'presets.remindersCount' => ({required Object count}) => '${count} hatırlatma',
 			'presets.noReminders' => 'Hatırlatma yok',

@@ -100,6 +100,7 @@ void main() {
       );
 
       expect(find.byType(PresetPreviewCard), findsOneWidget);
+      expect(find.text('Predefined'), findsNWidgets(2));
       expect(find.text('10:15'), findsOneWidget);
       expect(find.text('13:00'), findsOneWidget);
       expect(find.byIcon(Icons.copy_outlined), findsNothing);

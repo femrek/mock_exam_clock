@@ -41,7 +41,7 @@
     "customSection": "My Presets",
     "emptyCustom": "No custom presets yet.",
     "createNew": "New Preset",
-    "officialBadge": "Official",
+    "officialBadge": "Predefined",
     "selectedPreviewTitle": "Selected Preset",
     "remindersCount": "${count} reminders",
     "noReminders": "No reminders",
