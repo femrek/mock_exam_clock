@@ -202,9 +202,8 @@ class _SettingsViewState extends State<SettingsView> {
                     translations.settings.shareDiagnosticsSubtitle,
                   ),
                   value: settings.allowRemoteLogging,
-                  onChanged: (enabled) => unawaited(
-                    cubit.setAllowRemoteLogging(enabled: enabled),
-                  ),
+                  onChanged: (enabled) =>
+                      unawaited(cubit.setAllowRemoteLogging(enabled: enabled)),
                 ),
               ],
             );

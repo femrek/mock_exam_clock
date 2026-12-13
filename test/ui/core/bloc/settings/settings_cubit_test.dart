@@ -109,9 +109,8 @@ void main() {
       ),
     ],
     verify: (_) {
-      verify(
-        () => updateSettings(const AppSettings(allowRemoteLogging: true)),
-      ).called(1);
+      verify(() => updateSettings(const AppSettings(allowRemoteLogging: true)))
+          .called(1);
     },
   );
 }

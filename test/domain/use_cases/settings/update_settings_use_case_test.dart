@@ -36,41 +36,36 @@ void main() {
     );
   });
 
-  test(
-    'persists settings, applies keepScreenOn, restores DND, and updates '
-    'logging',
-    () async {
-      const updated = AppSettings(
-        keepScreenOn: false,
-        themePreference: AppThemePreference.dark,
-        allowRemoteLogging: true,
-      );
-      when(() => settingsRepository.saveSettings(updated))
-          .thenAnswer((_) async => const Right(unit));
-      when(() => deviceControlRepository.setKeepScreenOn(enabled: false))
-          .thenAnswer((_) async => const Right(unit));
-      when(() => deviceControlRepository.isDoNotDisturbSupported())
-          .thenAnswer((_) async => const Right(true));
-      when(() => deviceControlRepository.hasDoNotDisturbPermission())
-          .thenAnswer((_) async => const Right(true));
-      when(() => deviceControlRepository.setDoNotDisturb(enabled: false))
-          .thenAnswer((_) async => const Right(unit));
-      when(() => loggingRepository.setRemoteLoggingEnabled(
-            allowRemoteLogging: true,
-          )).thenAnswer((_) async => const Right(unit));
+  test('persists settings, applies keepScreenOn, restores DND, and updates '
+      'logging', () async {
+    const updated = AppSettings(
+      keepScreenOn: false,
+      themePreference: AppThemePreference.dark,
+      allowRemoteLogging: true,
+    );
+    when(() => settingsRepository.saveSettings(updated))
+        .thenAnswer((_) async => const Right(unit));
+    when(() => deviceControlRepository.setKeepScreenOn(enabled: false))
+        .thenAnswer((_) async => const Right(unit));
+    when(() => deviceControlRepository.isDoNotDisturbSupported())
+        .thenAnswer((_) async => const Right(true));
+    when(() => deviceControlRepository.hasDoNotDisturbPermission())
+        .thenAnswer((_) async => const Right(true));
+    when(() => deviceControlRepository.setDoNotDisturb(enabled: false))
+        .thenAnswer((_) async => const Right(unit));
+    when(
+      () => loggingRepository.setRemoteLoggingEnabled(allowRemoteLogging: true),
+    ).thenAnswer((_) async => const Right(unit));
 
-      final result = await useCase(updated);
-      expect(result, const Right<Failure, Unit>(unit));
-      verify(() => settingsRepository.saveSettings(updated)).called(1);
-      verify(() => deviceControlRepository.setKeepScreenOn(enabled: false))
-          .called(1);
-      verify(() => deviceControlRepository.setDoNotDisturb(enabled: false))
-          .called(1);
-      verify(
-        () => loggingRepository.setRemoteLoggingEnabled(
-          allowRemoteLogging: true,
-        ),
-      ).called(1);
-    },
-  );
+    final result = await useCase(updated);
+    expect(result, const Right<Failure, Unit>(unit));
+    verify(() => settingsRepository.saveSettings(updated)).called(1);
+    verify(() => deviceControlRepository.setKeepScreenOn(enabled: false))
+        .called(1);
+    verify(() => deviceControlRepository.setDoNotDisturb(enabled: false))
+        .called(1);
+    verify(
+      () => loggingRepository.setRemoteLoggingEnabled(allowRemoteLogging: true),
+    ).called(1);
+  });
 }

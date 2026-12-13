@@ -14,15 +14,15 @@ import 'package:injectable/injectable.dart';
 typedef LoggingStopper = Future<void> Function();
 
 /// Factory that initializes and starts remote logging, returning a stopper.
-typedef RemoteLoggingFactory =
-    Future<LoggingStopper> Function(
-      RemoteLoggingConfig config,
-      LoggerNetworkInvoker invoker,
-    );
+typedef RemoteLoggingFactory = Future<LoggingStopper> Function(
+  RemoteLoggingConfig config,
+  LoggerNetworkInvoker invoker,
+);
 
 /// Factory that initializes local-only console logging, returning a stopper.
-typedef LocalLoggingFactory =
-    Future<LoggingStopper> Function(LocalLoggingConfig config);
+typedef LocalLoggingFactory = Future<LoggingStopper> Function(
+  LocalLoggingConfig config,
+);
 
 enum _LoggingMode { remote, localOnly }
 
@@ -121,9 +121,7 @@ class LoggingRepositoryImpl
         e,
         s,
       );
-      return Left(
-        UnknownFailure('Failed to configure logging pipeline: $e'),
-      );
+      return Left(UnknownFailure('Failed to configure logging pipeline: $e'));
     }
   }
 

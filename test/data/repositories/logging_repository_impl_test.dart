@@ -76,20 +76,21 @@ void main() {
   test(
     'stops previous pipeline when toggling between local and remote',
     () async {
-    final repository = buildRepository();
+      final repository = buildRepository();
 
-    await repository.setRemoteLoggingEnabled(allowRemoteLogging: false);
-    await repository.setRemoteLoggingEnabled(allowRemoteLogging: true);
-    await repository.setRemoteLoggingEnabled(allowRemoteLogging: false);
+      await repository.setRemoteLoggingEnabled(allowRemoteLogging: false);
+      await repository.setRemoteLoggingEnabled(allowRemoteLogging: true);
+      await repository.setRemoteLoggingEnabled(allowRemoteLogging: false);
 
-    expect(events, [
-      'start_local',
-      'stop_local',
-      'start_remote',
-      'stop_remote',
-      'start_local',
-    ]);
-  });
+      expect(events, [
+        'start_local',
+        'stop_local',
+        'start_remote',
+        'stop_remote',
+        'start_local',
+      ]);
+    },
+  );
 
   test('is idempotent when called repeatedly with the same setting', () async {
     final repository = buildRepository();
