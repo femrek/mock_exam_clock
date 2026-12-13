@@ -33,20 +33,40 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build release APK
+      - name: Build universal release APK
         run: flutter build apk --release
 
-      - name: Prepare release artifact
+      - name: Stage universal APK
         env:
           TAG_NAME: ${{ github.ref_name }}
         run: |
           mkdir -p release-artifacts
-          cp build/app/outputs/flutter-apk/app-release.apk "release-artifacts/exam_clock-${TAG_NAME}.apk"
+          cp build/app/outputs/flutter-apk/app-release.apk "release-artifacts/exam_clock-${TAG_NAME}-universal.apk"
+
+      - name: Build release APKs (split per ABI)
+        run: flutter build apk --release --split-per-abi
+
+      - name: Stage split APKs
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "release-artifacts/exam_clock-${TAG_NAME}-arm64-v8a-recommended.apk"
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "release-artifacts/exam_clock-${TAG_NAME}-armeabi-v7a.apk"
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk "release-artifacts/exam_clock-${TAG_NAME}-x86_64.apk"
 
       - name: Create draft GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           draft: true
           generate_release_notes: true
+          body: |
+            ### Android APK Downloads
+            - **`arm64-v8a-recommended`** — Recommended for most modern Android devices (smallest download).
+            - **`armeabi-v7a`** — For older 32-bit Android devices.
+            - **`x86_64`** — For x86_64 emulators and devices.
+            - **`universal`** — Full APK with all architectures bundled (larger file; use if unsure).
           files: |
-            release-artifacts/exam_clock-${{ github.ref_name }}.apk
+            release-artifacts/exam_clock-${{ github.ref_name }}-arm64-v8a-recommended.apk
+            release-artifacts/exam_clock-${{ github.ref_name }}-armeabi-v7a.apk
+            release-artifacts/exam_clock-${{ github.ref_name }}-x86_64.apk
+            release-artifacts/exam_clock-${{ github.ref_name }}-universal.apk
